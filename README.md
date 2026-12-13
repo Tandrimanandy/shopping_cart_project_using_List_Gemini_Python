@@ -286,33 +286,10 @@ ai-shopping-cart/
 
 The flowchart below shows how a user action travels through the Streamlit interface, the Flask API, the cart logic, and Google Gemini.
 
-```mermaid
-flowchart TD
-    A([User opens the browser]) --> B[Streamlit app starts<br/>streamlit_app.py]
-    B --> C{Session has a cart ID?}
-    C -- No --> D[Create a unique cart ID<br/>with uuid4]
-    C -- Yes --> E[Use the existing cart ID]
-    D --> E
-    E --> F[Load the cart from Flask<br/>GET /api/cart]
-    F --> G{Flask server reachable?}
-    G -- No --> H[Show error message<br/>and stop the page]
-    G -- Yes --> I[Display the selected page]
-    I --> J{User action}
+<img width="5049" height="8192" alt="Streamlit Flask Cart and Gemini Flow-2026-12-13-191550" src="https://github.com/user-attachments/assets/06ae19cb-509f-4714-8c4b-124e80f21fa2" />
 
-    J -- Cart change --> K[Send request with<br/>X-Cart-Id header]
-    K --> L[Flask api_server.py<br/>finds or creates the cart]
-    L --> M[cart_operations.py<br/>validates and updates the cart]
-    M --> N[Return JSON response]
-    N --> I
 
-    J -- Billing --> O[Apply coupon and calculate bill<br/>cart_operations.py]
-    O --> N
 
-    J -- AI feature --> P[Flask sends the cart report<br/>to ai_assistant.py]
-    P --> Q[Google Gemini API]
-    Q --> R[Answer returned as text]
-    R --> S[Shown in the result panel]
-    S --> I
 ```
 
 ---
